@@ -26,10 +26,10 @@ object ReminderNotificationHelper {
 
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "每日定点推送",
+            "每日定点提醒",
             NotificationManager.IMPORTANCE_HIGH,
         ).apply {
-            description = "独立于系统日历的每日定点事件提醒"
+            description = "每日定时通知提醒"
             enableVibration(true)
             setShowBadge(true)
         }

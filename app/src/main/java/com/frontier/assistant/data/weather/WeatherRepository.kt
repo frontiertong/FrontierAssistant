@@ -78,7 +78,7 @@ class OpenMeteoWeatherProvider : WeatherProvider {
 
         val body = try {
             if (connection.responseCode !in 200..299) {
-                throw IllegalStateException("天气服务响应异常 (${connection.responseCode})")
+                throw IllegalStateException("天气服务暂时不可用，请稍后重试")
             }
             connection.inputStream.bufferedReader().use { it.readText() }
         } finally {

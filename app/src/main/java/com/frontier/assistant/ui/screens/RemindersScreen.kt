@@ -80,7 +80,7 @@ fun RemindersScreen(
         item {
             HyperLargeHeader(
                 title = "定点提醒",
-                subtitle = "独立于系统日历的每日定时推送",
+                subtitle = "自定义每日定时通知提醒",
                 trailing = {
                     Row(
                         modifier = Modifier
@@ -170,7 +170,7 @@ fun RemindersScreen(
                             color = HyperTheme.colors.textPrimary,
                         )
                         Text(
-                            text = "点击右上角“新建”添加你的每日固定推送",
+                            text = "点击右上角“新建”添加每日定时提醒",
                             style = MaterialTheme.typography.bodyMedium,
                             color = HyperTheme.colors.textSecondary,
                         )
@@ -429,8 +429,8 @@ private fun ReminderEditorSheet(
                         onTest(
                             DailyReminder(
                                 id = initial?.id ?: 9999L,
-                                title = title.ifBlank { "定点提醒测试" },
-                                message = message.ifBlank { "这是一条来自 FrontierAssistant 的测试推送" },
+                                title = title.ifBlank { "每日定点提醒" },
+                                message = message.ifBlank { "通知样式预览，到达设定时间将准时送达" },
                                 hour = timePickerState.hour,
                                 minute = timePickerState.minute,
                                 repeatDays = repeatDays,
@@ -441,7 +441,7 @@ private fun ReminderEditorSheet(
                     shape = CircleShape,
                     modifier = Modifier.weight(1f),
                 ) {
-                    Text("测试推送", color = HyperTheme.colors.accent)
+                    Text("预览通知", color = HyperTheme.colors.accent)
                 }
 
                 Button(

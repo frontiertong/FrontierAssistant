@@ -184,7 +184,7 @@ fun TodayScreen(
                             }
                             Column {
                                 Text(
-                                    text = "今日暂无系统日历日程",
+                                    text = "今日暂无日程",
                                     style = MaterialTheme.typography.titleMedium,
                                     color = HyperTheme.colors.textPrimary,
                                 )
@@ -472,7 +472,7 @@ private fun CalendarPermissionCard(onRequest: () -> Unit) {
                 color = HyperTheme.colors.textPrimary,
             )
             Text(
-                text = "FrontierAssistant 仅在本地读取你的今日日历日程用于首页展示，不会上传任何个人隐私数据。",
+                text = "授权后将在首页为你展示今日日程，数据仅在本地读取，不上传云端。",
                 style = MaterialTheme.typography.bodyMedium,
                 color = HyperTheme.colors.textSecondary,
             )

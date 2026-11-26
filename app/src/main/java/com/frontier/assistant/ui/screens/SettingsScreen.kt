@@ -50,7 +50,7 @@ fun SettingsScreen(
         item {
             HyperLargeHeader(
                 title = "设置",
-                subtitle = "天气源、权限与澎湃系统保活",
+                subtitle = "天气、权限与后台提醒设置",
             )
         }
 
@@ -83,7 +83,7 @@ fun SettingsScreen(
                                 color = HyperTheme.colors.textPrimary,
                             )
                             Text(
-                                text = "开启后优先读取系统定位坐标，失败时回退至默认城市",
+                                text = "开启后自动获取所在位置天气，无法定位时显示默认城市",
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = HyperTheme.colors.textSecondary,
                             )
@@ -100,12 +100,12 @@ fun SettingsScreen(
                     )
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Text(
-                            text = "关于本机天气接口",
+                            text = "天气数据说明",
                             style = MaterialTheme.typography.titleMedium,
                             color = HyperTheme.colors.textPrimary,
                         )
                         Text(
-                            text = "当前使用免 Key 的 Open-Meteo 实时源。澎湃 OS 内置天气数据受系统签名保护无法直接被第三方读取，架构已预留 WeatherProvider 接口以便后续接入和风天气等国内气象源。",
+                            text = "实时气象数据由 Open-Meteo 提供，支持全国主要城市与当前位置自动更新。",
                             style = MaterialTheme.typography.bodyMedium,
                             color = HyperTheme.colors.textSecondary,
                         )
@@ -154,19 +154,19 @@ fun SettingsScreen(
             }
         }
 
-        // 澎湃 OS 保活提示
+        // 澎湃 OS 后台提醒建议
         item {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                HyperSectionHeader(title = "小米澎湃 OS 定时推送建议")
+                HyperSectionHeader(title = "后台准时提醒建议")
                 HyperCard(onClick = onOpenAppSettings) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Text(
-                            text = "确保后台定点推送不被休眠延迟",
+                            text = "保持定时提醒准时送达",
                             style = MaterialTheme.typography.titleMedium,
                             color = HyperTheme.colors.textPrimary,
                         )
                         Text(
-                            text = "建议点击此处前往应用信息页，将「省电策略」设为「无限制」，并允许「自启动」，以便手机重启或息屏后仍可准时收到每日推送。",
+                            text = "点击前往应用设置，将「省电策略」设为「无限制」并开启「自启动」，息屏或重启后也能准时收到提醒。",
                             style = MaterialTheme.typography.bodyMedium,
                             color = HyperTheme.colors.textSecondary,
                         )
